@@ -5,18 +5,14 @@ import StorySection from './components/StorySection';
 import SignatureSection from './components/SignatureSection';
 import MenuSection from './components/MenuSection';
 import GallerySection from './components/GallerySection';
-import DeliverySection from './components/DeliverySection';
 import ReviewSection from './components/ReviewSection';
 import ContactSection from './components/ContactSection';
 import { RESTAURANT_INFO } from './data/restaurantData';
-import { startVillageSong, stopVillageSong } from './utils/villageAudio';
 
-const TRACKED_SECTIONS = ['home', 'story', 'menu', 'gallery', 'delivery', 'reviews', 'contact'];
+const TRACKED_SECTIONS = ['home', 'story', 'menu', 'gallery', 'reviews', 'contact'];
 
 export default function App() {
-  const [cart, setCart] = useState({});
   const [activeSection, setActiveSection] = useState('home');
-  const [isPlayingSong, setIsPlayingSong] = useState(false);
   const manualNavLockRef = useRef(0);
 
   useEffect(() => {
@@ -39,15 +35,10 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    return () => stopVillageSong();
-  }, []);
-
   const handleNavigate = useCallback((id) => {
     const target = document.getElementById(id);
     if (!target) return;
 
-    // Immediate active highlight + lock scroll spy briefly so click feels instant
     setActiveSection(id);
     manualNavLockRef.current = Date.now() + 650;
 
@@ -55,69 +46,16 @@ export default function App() {
     window.scrollTo({ top, behavior: 'smooth' });
   }, []);
 
-  const handleToggleSong = () => {
-    if (isPlayingSong) {
-      stopVillageSong();
-      setIsPlayingSong(false);
-    } else {
-      const started = startVillageSong();
-      if (started) setIsPlayingSong(true);
-    }
-  };
-
-  const handleAdd = (id) => {
-    setCart((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-  };
-
-  const handleDecrement = (id) => {
-    setCart((prev) => {
-      const nextQty = (prev[id] || 0) - 1;
-      if (nextQty <= 0) {
-        const copy = { ...prev };
-        delete copy[id];
-        return copy;
-      }
-      return { ...prev, [id]: nextQty };
-    });
-  };
-
-  const handleRemove = (id) => {
-    setCart((prev) => {
-      const copy = { ...prev };
-      delete copy[id];
-      return copy;
-    });
-  };
-
-  const handleClearCart = () => setCart({});
-  const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
-
   return (
     <div className="app-shell">
-      <Navbar
-        activeSection={activeSection}
-        onNavigate={handleNavigate}
-        totalItems={totalItems}
-        isPlayingSong={isPlayingSong}
-        onToggleSong={handleToggleSong}
-      />
+      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
       <main>
-        <HomeSection
-          onNavigate={handleNavigate}
-          onQuickAddBiryani={() => handleAdd('dum-biryani')}
-        />
+        <HomeSection onNavigate={handleNavigate} />
         <StorySection />
-        <SignatureSection onAdd={handleAdd} />
-        <MenuSection cart={cart} onAdd={handleAdd} onDecrement={handleDecrement} />
+        <SignatureSection onNavigate={handleNavigate} />
+        <MenuSection />
         <GallerySection />
-        <DeliverySection
-          cart={cart}
-          onAdd={handleAdd}
-          onDecrement={handleDecrement}
-          onRemove={handleRemove}
-          onClearCart={handleClearCart}
-        />
         <ReviewSection />
         <ContactSection />
       </main>
@@ -152,6 +90,7 @@ export default function App() {
                 <button type="button" onClick={() => handleNavigate('story')}>Our Story</button>
                 <button type="button" onClick={() => handleNavigate('menu')}>Menu</button>
                 <button type="button" onClick={() => handleNavigate('gallery')}>Gallery</button>
+                <button type="button" onClick={() => handleNavigate('reviews')}>Reviews</button>
                 <button type="button" onClick={() => handleNavigate('contact')}>Contact</button>
               </div>
             </div>

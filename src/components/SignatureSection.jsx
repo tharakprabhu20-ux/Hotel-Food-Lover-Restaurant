@@ -1,7 +1,7 @@
 import React from 'react';
-import { Flame, Plus } from 'lucide-react';
+import { Flame } from 'lucide-react';
 
-export default function SignatureSection({ onAdd }) {
+export default function SignatureSection({ onNavigate }) {
   return (
     <section id="signature" className="section-block signature-section">
       <div className="container">
@@ -12,8 +12,7 @@ export default function SignatureSection({ onAdd }) {
           </div>
           <h2 className="section-title">Celebrated From Our Copper Handi &amp; Clay Oven</h2>
           <p className="section-subtitle">
-            Our most requested festive favourites — prepared fresh for courtyard dining and hot
-            village parcels.
+            Our most requested festive favourites — prepared fresh in our village courtyard kitchen.
           </p>
         </div>
 
@@ -36,11 +35,10 @@ export default function SignatureSection({ onAdd }) {
                 </span>
                 <button
                   type="button"
-                  className="add-btn"
-                  onClick={() => onAdd('dum-biryani')}
+                  className="btn-outline-earth"
+                  onClick={() => onNavigate('menu')}
                 >
-                  <Plus size={16} />
-                  <span>Add to Plate</span>
+                  See Full Menu
                 </button>
               </div>
             </div>
@@ -64,11 +62,10 @@ export default function SignatureSection({ onAdd }) {
                 </span>
                 <button
                   type="button"
-                  className="add-btn"
-                  onClick={() => onAdd('tandoori-full')}
+                  className="btn-outline-earth"
+                  onClick={() => onNavigate('menu')}
                 >
-                  <Plus size={16} />
-                  <span>Add to Plate</span>
+                  See Full Menu
                 </button>
               </div>
             </div>

@@ -2,15 +2,8 @@ import React, { useState } from 'react';
 import { ArrowRight, Sparkles, Trees, UtensilsCrossed } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
-export default function HomeSection({ onNavigate, onQuickAddBiryani }) {
+export default function HomeSection({ onNavigate }) {
   const [selectedBatch, setSelectedBatch] = useState(0);
-  const [addedFeedback, setAddedFeedback] = useState(false);
-
-  const handleQuickAdd = () => {
-    onQuickAddBiryani();
-    setAddedFeedback(true);
-    setTimeout(() => setAddedFeedback(false), 1800);
-  };
 
   return (
     <section id="home" className="hero-section">
@@ -106,8 +99,12 @@ export default function HomeSection({ onNavigate, onQuickAddBiryani }) {
                 Hammered Copper Handi • Mint, Fried Onions &amp; Egg
               </span>
             </div>
-            <button type="button" className="btn-primary-earth" onClick={handleQuickAdd}>
-              {addedFeedback ? 'Added!' : '+ Add ₹149'}
+            <button
+              type="button"
+              className="btn-primary-earth"
+              onClick={() => onNavigate('menu')}
+            >
+              View Menu
             </button>
           </div>
         </div>

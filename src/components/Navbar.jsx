@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Music, ShoppingBag, VolumeX, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 const NAV_ITEMS = [
@@ -7,18 +7,11 @@ const NAV_ITEMS = [
   { id: 'story', label: 'Our Story' },
   { id: 'menu', label: 'Menu' },
   { id: 'gallery', label: 'Gallery' },
-  { id: 'delivery', label: 'Delivery' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({
-  activeSection,
-  onNavigate,
-  totalItems,
-  isPlayingSong,
-  onToggleSong,
-}) {
+export default function Navbar({ activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -59,23 +52,6 @@ export default function Navbar({
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className={`audio-btn ${isPlayingSong ? 'playing' : ''}`}
-            onClick={onToggleSong}
-            aria-label={isPlayingSong ? 'Pause village ambient song' : 'Play village ambient song'}
-            title={isPlayingSong ? 'Pause ambient village melody' : 'Play ambient village melody'}
-          >
-            {isPlayingSong ? <Music size={15} /> : <VolumeX size={15} />}
-            <span>{isPlayingSong ? 'Song On' : 'Song'}</span>
-          </button>
-
-          <button type="button" className="cart-pill" onClick={() => handleNavClick('delivery')}>
-            <ShoppingBag size={15} />
-            <span>Plate</span>
-            <span className="cart-count">{totalItems}</span>
-          </button>
-
           <button
             type="button"
             className="visit-nav-btn"

@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MessageSquareQuote, Send, Star, ThumbsUp } from 'lucide-react';
-import { INITIAL_REVIEWS, MENU_ITEMS } from '../data/restaurantData';
+import { INITIAL_REVIEWS } from '../data/restaurantData';
 
-const REVIEW_TAGS = ['All', 'Dum Biryani', 'Starters', 'Village Vibe', 'Delivery'];
-const STORAGE_KEY = 'hfl_village_reviews_v1';
+const STORAGE_KEY = 'hfl_common_reviews_v1';
 
 export default function ReviewSection() {
   const [reviews, setReviews] = useState(() => {
@@ -15,19 +14,15 @@ export default function ReviewSection() {
     }
   });
   const [votedIds, setVotedIds] = useState({});
-  const [activeTag, setActiveTag] = useState('All');
-
   const [rating, setRating] = useState(5);
   const [reviewerName, setReviewerName] = useState('');
-  const [dishOrdered, setDishOrdered] = useState(MENU_ITEMS[0].name);
-  const [tag, setTag] = useState('Dum Biryani');
   const [comment, setComment] = useState('');
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }, [reviews]);
 
@@ -36,11 +31,6 @@ export default function ReviewSection() {
     const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
     return (sum / reviews.length).toFixed(1);
   }, [reviews]);
-
-  const filteredReviews = useMemo(() => {
-    if (activeTag === 'All') return reviews;
-    return reviews.filter((r) => r.tag === activeTag);
-  }, [reviews, activeTag]);
 
   const handleToggleHelpful = (id) => {
     const alreadyVoted = !!votedIds[id];
@@ -60,8 +50,6 @@ export default function ReviewSection() {
       id: `rev-${Date.now()}`,
       name: reviewerName.trim(),
       rating,
-      dish: dishOrdered,
-      tag,
       date: 'Just now',
       helpful: 1,
       comment: comment.trim(),
@@ -71,61 +59,58 @@ export default function ReviewSection() {
     setReviewerName('');
     setComment('');
     setRating(5);
-    setActiveTag('All');
   };
 
   return (
     <section id="reviews" className="section-block review-section">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow review-eyebrow">
+          <div className="section-eyebrow">
             <MessageSquareQuote size={14} />
-            <span>Village Lantern Guestbook</span>
+            <span>Guestbook &amp; Reviews</span>
           </div>
-          <h2 className="section-title">Stories &amp; Reviews From Our Guests</h2>
+          <h2 className="section-title">What Our Guests Say About Hotel Food Lover</h2>
           <p className="section-subtitle">
-            Read what neighbours along Palkunda Road say about our ₹149 Dum Biryani, starters, and
-            courtyard hospitality — or add your own review below.
+            Share your overall experience of our food, village courtyard atmosphere, and
+            hospitality.
           </p>
         </div>
 
         <div className="review-top-grid">
-          {/* Rating Breakdown */}
           <div className="rating-summary-card">
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <div className="big-rating">{avgRating}★</div>
               <div>
                 <strong style={{ display: 'block', fontSize: '1.1rem' }}>
-                  Beloved Village Kitchen
+                  Guest Satisfaction
                 </strong>
-                <span style={{ color: 'var(--review-muted)', fontSize: '0.88rem' }}>
-                  Based on {reviews.length} verified guestbook entries
+                <span style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>
+                  Based on {reviews.length} guestbook entries
                 </span>
               </div>
             </div>
 
             <div className="rating-bars">
               {[
-                { label: 'Dum Taste', pct: '96%' },
-                { label: 'Village Vibe', pct: '94%' },
-                { label: 'Portion Value', pct: '98%' },
-                { label: 'Hot Delivery', pct: '91%' },
+                { label: 'Food & Taste', pct: '96%' },
+                { label: 'Village Vibe', pct: '95%' },
+                { label: 'Hospitality', pct: '94%' },
+                { label: 'Value', pct: '97%' },
               ].map((row) => (
                 <div key={row.label} className="rating-bar-row">
                   <span>{row.label}</span>
                   <div className="bar-track">
                     <div className="bar-fill" style={{ width: row.pct }} />
                   </div>
-                  <strong style={{ color: 'var(--review-amber)' }}>{row.pct}</strong>
+                  <strong style={{ color: 'var(--gold)' }}>{row.pct}</strong>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Interactive Leave a Review Form */}
           <form className="review-form-card" onSubmit={handleSubmitReview}>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', margin: '0 0 10px' }}>
-              Leave Your Village Guestbook Note
+              Leave a Restaurant Review
             </h3>
 
             <div className="star-picker" role="radiogroup" aria-label="Star rating">
@@ -142,7 +127,7 @@ export default function ReviewSection() {
               ))}
             </div>
 
-            <div className="form-grid-2">
+            <div style={{ marginBottom: '12px' }}>
               <input
                 className="dark-input"
                 type="text"
@@ -151,38 +136,13 @@ export default function ReviewSection() {
                 value={reviewerName}
                 onChange={(e) => setReviewerName(e.target.value)}
               />
-              <select
-                className="dark-input"
-                value={dishOrdered}
-                onChange={(e) => setDishOrdered(e.target.value)}
-              >
-                {MENU_ITEMS.map((item) => (
-                  <option key={item.id} value={item.name}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div style={{ marginBottom: '12px' }}>
-              <select
-                className="dark-input"
-                value={tag}
-                onChange={(e) => setTag(e.target.value)}
-              >
-                {REVIEW_TAGS.filter((t) => t !== 'All').map((t) => (
-                  <option key={t} value={t}>
-                    Highlight: {t}
-                  </option>
-                ))}
-              </select>
             </div>
 
             <textarea
               className="dark-textarea"
               rows={3}
               required
-              placeholder="Tell us about the taste, spice, or courtyard atmosphere..."
+              placeholder="Share your experience at Hotel Food Lover..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
@@ -193,27 +153,13 @@ export default function ReviewSection() {
               style={{ marginTop: '12px', width: '100%', justifyContent: 'center' }}
             >
               <Send size={16} />
-              <span>Post Review to Guestbook</span>
+              <span>Post Review</span>
             </button>
           </form>
         </div>
 
-        {/* Review Filter Pills */}
-        <div className="review-filter-row">
-          {REVIEW_TAGS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={`review-filter-pill ${activeTag === t ? 'active' : ''}`}
-              onClick={() => setActiveTag(t)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-
         <div className="reviews-grid">
-          {filteredReviews.map((rev) => (
+          {reviews.map((rev) => (
             <article key={rev.id} className="review-card">
               <div>
                 <div
@@ -221,25 +167,18 @@ export default function ReviewSection() {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    marginBottom: '8px',
+                    marginBottom: '6px',
                   }}
                 >
                   <strong>{rev.name}</strong>
-                  <span style={{ color: 'var(--review-amber)', fontWeight: 700 }}>
+                  <span style={{ color: 'var(--gold)', fontWeight: 700 }}>
                     {'★'.repeat(rev.rating)}
                   </span>
                 </div>
-                <div
-                  style={{
-                    fontSize: '0.8rem',
-                    color: 'var(--review-clay)',
-                    marginBottom: '10px',
-                    fontWeight: 600,
-                  }}
-                >
-                  {rev.dish} • {rev.date}
+                <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '10px' }}>
+                  {rev.date}
                 </div>
-                <p style={{ margin: 0, color: 'var(--review-muted)', fontSize: '0.92rem' }}>
+                <p style={{ margin: 0, color: 'var(--beige)', fontSize: '0.92rem' }}>
                   “{rev.comment}”
                 </p>
               </div>
@@ -248,14 +187,11 @@ export default function ReviewSection() {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
+                  justifyContent: 'flex-end',
                   paddingTop: '10px',
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                  borderTop: '1px solid var(--border)',
                 }}
               >
-                <span style={{ fontSize: '0.78rem', color: 'var(--review-muted)' }}>
-                  #{rev.tag}
-                </span>
                 <button
                   type="button"
                   className={`helpful-btn ${votedIds[rev.id] ? 'voted' : ''}`}
