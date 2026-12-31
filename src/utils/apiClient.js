@@ -12,11 +12,18 @@ export async function fetchRestaurantConfig() {
 }
 
 export async function submitOrder(orderPayload) {
-  const res = await fetch(`${DEFAULT_API_BASE}/api/orders`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(orderPayload),
-  });
+  let res;
+  try {
+    res = await fetch(`${DEFAULT_API_BASE}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderPayload),
+    });
+  } catch {
+    throw new Error(
+      `Cannot connect to the ordering server (${DEFAULT_API_BASE}). If you are viewing the live GitHub Pages site, deploy the backend/ server and set VITE_API_BASE_URL before building.`
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || 'Could not place order. Please check your details.');
@@ -29,7 +36,14 @@ export async function trackOrder(orderId, mobile) {
     orderId: orderId.trim(),
     mobile: mobile.trim(),
   });
-  const res = await fetch(`${DEFAULT_API_BASE}/api/orders/track?${params.toString()}`);
+  let res;
+  try {
+    res = await fetch(`${DEFAULT_API_BASE}/api/orders/track?${params.toString()}`);
+  } catch {
+    throw new Error(
+      `Cannot connect to the ordering server (${DEFAULT_API_BASE}). Please ensure the backend server is running.`
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || 'Order not found.');
