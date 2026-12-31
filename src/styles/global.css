@@ -1,5 +1,5 @@
 :root {
-  --font-script: 'Dancing Script', 'Brush Script MT', cursive;
+  --font-hero: 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Lora', Georgia, serif;
   --font-display: var(--font-serif);
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -398,20 +398,20 @@ textarea {
 }
 
 .hero-title {
-  font-family: var(--font-script);
-  font-weight: 700;
+  font-family: var(--font-hero);
+  font-weight: 600;
   font-size: clamp(2.8rem, 5.4vw, 4.5rem);
-  line-height: 1.12;
-  letter-spacing: 0.01em;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
   margin: 0 0 18px;
   color: var(--ivory);
 }
 
 .hero-title span {
   color: var(--gold);
-  font-style: normal;
-  font-family: var(--font-script);
-  font-weight: 700;
+  font-style: italic;
+  font-family: var(--font-hero);
+  font-weight: 600;
 }
 
 .hero-copy {
