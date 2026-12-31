@@ -19,7 +19,7 @@ export default function ContactSection() {
             <Phone size={14} />
             <span>Visit &amp; Contact</span>
           </div>
-          <h2 className="section-title">Visit Hotel Food Lover on Palkunda Road</h2>
+          <h2 className="section-title">Visit Hotel Food Lover on Palakonda Road</h2>
           <p className="section-subtitle">
             Drop by our village courtyard near TDP Office, call us directly, or reach out on
             WhatsApp.

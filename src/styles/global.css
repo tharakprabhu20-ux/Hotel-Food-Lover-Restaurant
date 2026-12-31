@@ -1,7 +1,8 @@
 :root {
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Dancing Script', 'Brush Script MT', cursive;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-display: var(--font-serif);
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Unified Black / Deep Earthy Village Palette */
   --bg-obsidian: #0d0b09;
@@ -295,9 +296,11 @@ textarea {
 }
 
 .section-title {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
+  font-weight: 600;
   font-size: clamp(2rem, 3.6vw, 2.95rem);
-  line-height: 1.16;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
   margin: 0 0 12px;
   color: var(--ivory);
 }
@@ -395,17 +398,19 @@ textarea {
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.8vw, 4.1rem);
-  line-height: 1.08;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 5.4vw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
   margin: 0 0 18px;
   color: var(--ivory);
 }
 
 .hero-title span {
   color: var(--gold);
-  font-style: italic;
-  font-family: var(--font-serif);
+  font-style: normal;
+  font-family: var(--font-script);
   font-weight: 700;
 }
 
@@ -790,9 +795,9 @@ textarea {
 }
 
 .dish-price {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.24rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold);
 }
 
@@ -1422,7 +1427,7 @@ textarea {
   }
 
   .hero-title {
-    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    font-size: clamp(2.25rem, 8.5vw, 2.9rem);
   }
 
   .hero-copy {

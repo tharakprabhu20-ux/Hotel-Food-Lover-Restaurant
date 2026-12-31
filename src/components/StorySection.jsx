@@ -21,7 +21,7 @@ export default function StorySection() {
             </div>
             <h2 className="section-title">A Village Courtyard Kitchen Built Around the Handi</h2>
             <p className="section-subtitle" style={{ marginBottom: '14px' }}>
-              At <strong>Hotel Food Lover</strong> on Palkunda Road, near TDP Office, every meal is
+              At <strong>Hotel Food Lover</strong> on Palakonda Road, near TDP Office, every meal is
               shaped by unhurried South Indian village cooking — dough-sealed hammered copper
               handis, glowing charcoal embers, and freshly ground spices.
             </p>

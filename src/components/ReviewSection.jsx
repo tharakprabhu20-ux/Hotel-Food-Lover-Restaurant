@@ -55,7 +55,7 @@ export default function ReviewSection() {
           </div>
           <h2 className="section-title">Write a Review for Hotel Food Lover</h2>
           <p className="section-subtitle">
-            Visited our courtyard on Palkunda Road? Share your honest feedback below.
+            Visited our courtyard on Palakonda Road? Share your honest feedback below.
           </p>
         </div>
 

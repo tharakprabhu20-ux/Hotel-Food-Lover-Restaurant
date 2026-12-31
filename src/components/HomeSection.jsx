@@ -27,7 +27,7 @@ export default function HomeSection({ onNavigate }) {
           </h1>
 
           <p className="hero-copy">
-            Welcome to <strong>Hotel Food Lover</strong> on Palkunda Road, near TDP Office.
+            Welcome to <strong>Hotel Food Lover</strong> on Palakonda Road, near TDP Office.
             Experience slow-cooked copper-handi Dum Biryani, wood-fired tandoor, and warm South
             Indian village hospitality beneath marigold garlands and neem-tree lanterns.
           </p>
