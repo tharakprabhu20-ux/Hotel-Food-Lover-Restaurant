@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Flame, Info, Search, Utensils, X } from 'lucide-react';
+import { Flame, Info, Minus, Plus, Search, Utensils, X } from 'lucide-react';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../data/restaurantData';
 
-export default function MenuSection() {
+export default function MenuSection({ cart, onAdd, onDecrement }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [spiceFilter, setSpiceFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -22,6 +22,8 @@ export default function MenuSection() {
     });
   }, [activeCategory, spiceFilter, searchQuery]);
 
+  const getQty = (id) => cart[id] || 0;
+
   return (
     <section id="menu" className="section-block menu-section">
       <div className="container">
@@ -31,10 +33,6 @@ export default function MenuSection() {
             <span>The Village Menu</span>
           </div>
           <h2 className="section-title">Handpicked Starters, Dum &amp; Clay-Pot Classics</h2>
-          <p className="section-subtitle">
-            Featuring our signature ₹149 Dum Biryani, crispy starters, and whole charcoal Tandoori
-            Chicken — freshly prepared to order in our kitchen.
-          </p>
         </div>
 
         <div className="menu-controls">
@@ -58,7 +56,7 @@ export default function MenuSection() {
               <Search size={16} color="var(--muted)" />
               <input
                 type="text"
-                placeholder="Search biryani, chilli..."
+                placeholder="Search dishes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search menu dishes"
@@ -101,47 +99,77 @@ export default function MenuSection() {
                 setSearchQuery('');
               }}
             >
-              Reset Menu Filters
+              Reset Filters
             </button>
           </div>
         ) : (
           <div className="menu-grid">
-            {filteredItems.map((dish) => (
-              <article key={dish.id} className="dish-card">
-                <div className="dish-img-wrap">
-                  <img src={dish.image} alt={dish.name} loading="lazy" />
-                  {dish.posterSpecial && <span className="poster-badge">Festival Special</span>}
-                  <span className="veg-badge">{dish.veg ? '● Veg' : '▲ Non-Veg'}</span>
-                </div>
-
-                <div className="dish-body">
-                  <div className="dish-meta">
-                    <span>{dish.category}</span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Flame size={13} color="var(--gold)" />
-                      {dish.spice}
-                    </span>
+            {filteredItems.map((dish) => {
+              const qty = getQty(dish.id);
+              return (
+                <article key={dish.id} className="dish-card">
+                  <div className="dish-img-wrap">
+                    <img src={dish.image} alt={dish.name} loading="lazy" />
+                    {dish.posterSpecial && <span className="poster-badge">Special</span>}
+                    <span className="veg-badge">{dish.veg ? '● Veg' : '▲ Non-Veg'}</span>
                   </div>
 
-                  <h3>{dish.name}</h3>
-                  <p>{dish.description}</p>
+                  <div className="dish-body">
+                    <div className="dish-meta">
+                      <span>{dish.category}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Flame size={13} color="var(--gold)" />
+                        {dish.spice}
+                      </span>
+                    </div>
 
-                  <div className="dish-footer">
-                    <span className="dish-price">₹{dish.price}</span>
+                    <h3>{dish.name}</h3>
+                    <p>{dish.description}</p>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedDish(dish)}
-                      className="btn-outline-earth"
-                      style={{ padding: '7px 12px', fontSize: '0.82rem' }}
-                    >
-                      <Info size={14} />
-                      <span>Details</span>
-                    </button>
+                    <div className="dish-footer">
+                      <span className="dish-price">₹{dish.price}</span>
+
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDish(dish)}
+                          aria-label={`Details for ${dish.name}`}
+                          className="btn-outline-earth"
+                          style={{ padding: '7px 9px' }}
+                        >
+                          <Info size={15} />
+                        </button>
+
+                        {qty === 0 ? (
+                          <button type="button" className="add-btn" onClick={() => onAdd(dish.id)}>
+                            <Plus size={15} />
+                            <span>Add</span>
+                          </button>
+                        ) : (
+                          <div className="qty-stepper">
+                            <button
+                              type="button"
+                              aria-label={`Decrease ${dish.name}`}
+                              onClick={() => onDecrement(dish.id)}
+                            >
+                              <Minus size={13} />
+                            </button>
+                            <span>{qty}</span>
+                            <button
+                              type="button"
+                              aria-label={`Increase ${dish.name}`}
+                              onClick={() => onAdd(dish.id)}
+                            >
+                              <Plus size={13} />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </div>
@@ -195,7 +223,7 @@ export default function MenuSection() {
                   {selectedDish.category} • {selectedDish.spice}
                 </span>
                 <span style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>
-                  Prep: {selectedDish.prepTime} • Serves {selectedDish.serves}
+                  Serves {selectedDish.serves}
                 </span>
               </div>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', margin: '0 0 10px' }}>
@@ -210,10 +238,14 @@ export default function MenuSection() {
                 </strong>
                 <button
                   type="button"
-                  className="btn-primary-earth"
-                  onClick={() => setSelectedDish(null)}
+                  className="add-btn"
+                  onClick={() => {
+                    onAdd(selectedDish.id);
+                    setSelectedDish(null);
+                  }}
                 >
-                  Close
+                  <Plus size={16} />
+                  <span>Add to Cart</span>
                 </button>
               </div>
             </div>

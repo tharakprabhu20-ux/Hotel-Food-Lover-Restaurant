@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
-import { ArrowRight, Sparkles, Trees, UtensilsCrossed } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
+import React from 'react';
+import { ArrowRight, Plus, Trees, UtensilsCrossed } from 'lucide-react';
 
-export default function HomeSection({ onNavigate }) {
-  const [selectedBatch, setSelectedBatch] = useState(0);
-
+export default function HomeSection({ onNavigate, onAddBiryani }) {
   return (
     <section id="home" className="hero-section">
       <div className="hero-bg-media" aria-hidden="true">
@@ -17,19 +14,13 @@ export default function HomeSection({ onNavigate }) {
 
       <div className="container hero-content fade-in-up">
         <div>
-          <div className="section-eyebrow">
-            <Sparkles size={14} />
-            <span>{RESTAURANT_INFO.celebrationTag}</span>
-          </div>
-
           <h1 className="hero-title">
             Authentic Village <span>Courtyard Dining</span> &amp; Copper-Handi Dum
           </h1>
 
           <p className="hero-copy">
-            Welcome to <strong>Hotel Food Lover</strong> on Palakonda Road, near TDP Office.
-            Experience slow-cooked copper-handi Dum Biryani, wood-fired tandoor, and warm South
-            Indian village hospitality beneath marigold garlands and neem-tree lanterns.
+            <strong>Hotel Food Lover</strong> — Palakonda Road, near TDP Office. Slow-cooked
+            copper-handi Dum Biryani, smoky tandoor, and warm village hospitality.
           </p>
 
           <div className="hero-cta-row">
@@ -51,31 +42,6 @@ export default function HomeSection({ onNavigate }) {
               <span>Visit Our Restaurant</span>
             </button>
           </div>
-
-          <div className="batch-bar">
-            <div className="batch-live">
-              <span className="pulse-dot" />
-              <div>
-                <strong>Fresh Copper Handi Seal Opens</strong>
-                <div style={{ color: 'var(--muted)', fontSize: '0.82rem' }}>
-                  {RESTAURANT_INFO.batches[selectedBatch].label} • Ready at{' '}
-                  {RESTAURANT_INFO.batches[selectedBatch].time}
-                </div>
-              </div>
-            </div>
-            <div className="batch-times">
-              {RESTAURANT_INFO.batches.map((batch, idx) => (
-                <button
-                  key={batch.label}
-                  type="button"
-                  className={`batch-chip ${selectedBatch === idx ? 'active' : ''}`}
-                  onClick={() => setSelectedBatch(idx)}
-                >
-                  {batch.time}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="hero-featured-card">
@@ -88,7 +54,7 @@ export default function HomeSection({ onNavigate }) {
               <strong
                 style={{
                   display: 'block',
-                  fontFamily: 'var(--font-display)',
+                  fontFamily: 'var(--font-serif)',
                   fontSize: '1.22rem',
                   color: 'var(--gold)',
                 }}
@@ -96,15 +62,12 @@ export default function HomeSection({ onNavigate }) {
                 DUM BIRYANI — ₹149
               </strong>
               <span style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
-                Hammered Copper Handi • Mint, Fried Onions &amp; Egg
+                Hammered Copper Handi • Mint &amp; Boiled Egg
               </span>
             </div>
-            <button
-              type="button"
-              className="btn-primary-earth"
-              onClick={() => onNavigate('menu')}
-            >
-              View Menu
+            <button type="button" className="btn-primary-earth" onClick={onAddBiryani}>
+              <Plus size={16} />
+              <span>Add</span>
             </button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 const NAV_ITEMS = [
@@ -11,7 +11,13 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, onNavigate }) {
+export default function Navbar({
+  activeSection,
+  onNavigate,
+  totalItems,
+  onOpenCart,
+  onOpenTrack,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -52,12 +58,14 @@ export default function Navbar({ activeSection, onNavigate }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className="visit-nav-btn"
-            onClick={() => handleNavClick('contact')}
-          >
-            Visit Us
+          <button type="button" className="visit-nav-btn" onClick={onOpenTrack}>
+            Track Order
+          </button>
+
+          <button type="button" className="cart-pill" onClick={onOpenCart}>
+            <ShoppingBag size={15} />
+            <span>Cart</span>
+            <span className="cart-count">{totalItems}</span>
           </button>
 
           <button

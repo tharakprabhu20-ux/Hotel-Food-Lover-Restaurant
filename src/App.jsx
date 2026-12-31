@@ -7,13 +7,25 @@ import MenuSection from './components/MenuSection';
 import GallerySection from './components/GallerySection';
 import ReviewSection from './components/ReviewSection';
 import ContactSection from './components/ContactSection';
+import CartCheckoutDrawer from './components/CartCheckoutDrawer';
 import { RESTAURANT_INFO } from './data/restaurantData';
+import { fetchRestaurantConfig } from './utils/apiClient';
 
 const TRACKED_SECTIONS = ['home', 'story', 'menu', 'gallery', 'reviews', 'contact'];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [cart, setCart] = useState({});
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState('cart');
+  const [orderingConfig, setOrderingConfig] = useState(null);
   const manualNavLockRef = useRef(0);
+
+  useEffect(() => {
+    fetchRestaurantConfig()
+      .then((cfg) => setOrderingConfig(cfg))
+      .catch(() => setOrderingConfig(null));
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,19 +58,73 @@ export default function App() {
     window.scrollTo({ top, behavior: 'smooth' });
   }, []);
 
+  const handleAdd = (id) => {
+    setCart((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+  };
+
+  const handleDecrement = (id) => {
+    setCart((prev) => {
+      const next = (prev[id] || 0) - 1;
+      if (next <= 0) {
+        const copy = { ...prev };
+        delete copy[id];
+        return copy;
+      }
+      return { ...prev, [id]: next };
+    });
+  };
+
+  const handleRemove = (id) => {
+    setCart((prev) => {
+      const copy = { ...prev };
+      delete copy[id];
+      return copy;
+    });
+  };
+
+  const handleClearCart = () => setCart({});
+  const totalItems = Object.values(cart).reduce((sum, q) => sum + q, 0);
+
   return (
     <div className="app-shell">
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      <Navbar
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        totalItems={totalItems}
+        onOpenCart={() => {
+          setDrawerTab('cart');
+          setDrawerOpen(true);
+        }}
+        onOpenTrack={() => {
+          setDrawerTab('track');
+          setDrawerOpen(true);
+        }}
+      />
 
       <main>
-        <HomeSection onNavigate={handleNavigate} />
+        <HomeSection
+          onNavigate={handleNavigate}
+          onAddBiryani={() => handleAdd('dum-biryani')}
+        />
         <StorySection />
-        <SignatureSection onNavigate={handleNavigate} />
-        <MenuSection />
+        <SignatureSection onAdd={handleAdd} />
+        <MenuSection cart={cart} onAdd={handleAdd} onDecrement={handleDecrement} />
         <GallerySection />
         <ReviewSection />
         <ContactSection />
       </main>
+
+      <CartCheckoutDrawer
+        isOpen={drawerOpen}
+        initialTab={drawerTab}
+        onClose={() => setDrawerOpen(false)}
+        cart={cart}
+        onAdd={handleAdd}
+        onDecrement={handleDecrement}
+        onRemove={handleRemove}
+        onClearCart={handleClearCart}
+        orderingConfig={orderingConfig}
+      />
 
       <footer className="site-footer">
         <div className="container">
@@ -67,7 +133,7 @@ export default function App() {
               <strong
                 style={{
                   color: 'var(--gold)',
-                  fontFamily: 'var(--font-display)',
+                  fontFamily: 'var(--font-serif)',
                   fontSize: '1.15rem',
                   display: 'block',
                   marginBottom: '8px',
@@ -76,8 +142,8 @@ export default function App() {
                 {RESTAURANT_INFO.name}
               </strong>
               <p style={{ margin: 0, maxWidth: '38ch' }}>
-                {RESTAURANT_INFO.subtitle}. Slow-cooked copper-handi Dum Biryani, wood-fired
-                tandoor, and warm village courtyard dining.
+                {RESTAURANT_INFO.subtitle}. Copper-handi Dum Biryani, smoky tandoor, and warm
+                village courtyard dining.
               </p>
             </div>
 
