@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowRight, Clock, Flame, Sparkles, Trees, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, Sparkles, Trees, UtensilsCrossed } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
-export default function HomeSection({ onQuickAddBiryani }) {
+export default function HomeSection({ onNavigate, onQuickAddBiryani }) {
   const [selectedBatch, setSelectedBatch] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -13,121 +13,103 @@ export default function HomeSection({ onQuickAddBiryani }) {
   };
 
   return (
-    <section id="home" className="home-section mandala-bg">
-      <div className="container">
-        <div className="hero-grid">
-          <div>
-            <div className="section-eyebrow home-eyebrow">
-              <Sparkles size={14} />
-              <span>{RESTAURANT_INFO.celebrationTag}</span>
-            </div>
+    <section id="home" className="hero-section">
+      <div className="hero-bg-media" aria-hidden="true">
+        <img
+          src="images/village-courtyard.jpg"
+          alt="Hotel Food Lover South Indian village courtyard dining"
+        />
+        <div className="hero-bg-overlay" />
+      </div>
 
-            <h1 className="hero-title">
-              Copper-Handi <span className="gold-highlight">Dum Biryani</span> &amp; Village Courtyard Feast
-            </h1>
-
-            <p className="hero-copy">
-              Welcome to <strong>Hotel Food Lover Restaurant</strong> on Palkunda Road, near TDP Office.
-              Slow-cooked over tamarind embers beneath marigold torans and neem-tree lanterns —
-              bringing authentic village warmth and festive flavour to every plate.
-            </p>
-
-            <div className="hero-cta-row">
-              <a href="#menu" className="btn-primary-gold">
-                <UtensilsCrossed size={18} />
-                <span>Explore Full Menu</span>
-                <ArrowRight size={17} />
-              </a>
-              <a href="#location" className="btn-outline-gold">
-                <Trees size={18} />
-                <span>Visit Courtyard</span>
-              </a>
-            </div>
-
-            {/* Home-specific interactive feature: Live Village Handi Batch Selector */}
-            <div className="batch-card">
-              <div className="batch-live">
-                <span className="pulse-dot" />
-                <div>
-                  <div>Fresh Copper Handi Seal Opens</div>
-                  <small style={{ color: 'var(--home-muted)', fontWeight: 400 }}>
-                    {RESTAURANT_INFO.batches[selectedBatch].label} • Ready at{' '}
-                    {RESTAURANT_INFO.batches[selectedBatch].time}
-                  </small>
-                </div>
-              </div>
-              <div className="batch-times">
-                {RESTAURANT_INFO.batches.map((batch, idx) => (
-                  <button
-                    key={batch.label}
-                    type="button"
-                    className="batch-chip"
-                    onClick={() => setSelectedBatch(idx)}
-                    style={{
-                      cursor: 'pointer',
-                      background:
-                        selectedBatch === idx ? 'var(--home-gold)' : 'rgba(230, 169, 60, 0.12)',
-                      color: selectedBatch === idx ? '#14110e' : 'var(--home-gold)',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {batch.time}
-                  </button>
-                ))}
-              </div>
-            </div>
+      <div className="container hero-content fade-in-up">
+        <div>
+          <div className="section-eyebrow">
+            <Sparkles size={14} />
+            <span>{RESTAURANT_INFO.celebrationTag}</span>
           </div>
 
-          <div className="hero-showcase">
-            <img
-              src="images/hero-biryani.jpg"
-              alt="Steaming Copper Handi Dum Biryani at Hotel Food Lover Restaurant"
-            />
-            <div className="hero-price-ribbon">
+          <h1 className="hero-title">
+            Authentic Village <span>Courtyard Dining</span> &amp; Copper-Handi Dum
+          </h1>
+
+          <p className="hero-copy">
+            Welcome to <strong>Hotel Food Lover</strong> on Palkunda Road, near TDP Office.
+            Experience slow-cooked copper-handi Dum Biryani, wood-fired tandoor, and warm South
+            Indian village hospitality beneath marigold garlands and neem-tree lanterns.
+          </p>
+
+          <div className="hero-cta-row">
+            <button
+              type="button"
+              className="btn-primary-earth"
+              onClick={() => onNavigate('menu')}
+            >
+              <UtensilsCrossed size={18} />
+              <span>Explore Our Menu</span>
+              <ArrowRight size={17} />
+            </button>
+            <button
+              type="button"
+              className="btn-outline-earth"
+              onClick={() => onNavigate('contact')}
+            >
+              <Trees size={18} />
+              <span>Visit Our Restaurant</span>
+            </button>
+          </div>
+
+          <div className="batch-bar">
+            <div className="batch-live">
+              <span className="pulse-dot" />
               <div>
-                <strong>DUM BIRYANI — ₹149</strong>
-                <span>Hammered Copper Handi • Mint, Fried Onions &amp; Boiled Egg</span>
+                <strong>Fresh Copper Handi Seal Opens</strong>
+                <div style={{ color: 'var(--muted)', fontSize: '0.82rem' }}>
+                  {RESTAURANT_INFO.batches[selectedBatch].label} • Ready at{' '}
+                  {RESTAURANT_INFO.batches[selectedBatch].time}
+                </div>
               </div>
-              <button type="button" className="btn-primary-gold" onClick={handleQuickAdd}>
-                {addedFeedback ? 'Added to Plate!' : '+ Add ₹149'}
-              </button>
+            </div>
+            <div className="batch-times">
+              {RESTAURANT_INFO.batches.map((batch, idx) => (
+                <button
+                  key={batch.label}
+                  type="button"
+                  className={`batch-chip ${selectedBatch === idx ? 'active' : ''}`}
+                  onClick={() => setSelectedBatch(idx)}
+                >
+                  {batch.time}
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="village-pillars">
-          <article className="pillar-card">
-            <div className="pillar-icon">
-              <Flame size={22} />
+        <div className="hero-featured-card">
+          <img
+            src="images/hero-biryani.jpg"
+            alt="Steaming Copper Handi Dum Biryani at Hotel Food Lover"
+          />
+          <div className="hero-featured-footer">
+            <div>
+              <strong
+                style={{
+                  display: 'block',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.22rem',
+                  color: 'var(--gold)',
+                }}
+              >
+                DUM BIRYANI — ₹149
+              </strong>
+              <span style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
+                Hammered Copper Handi • Mint, Fried Onions &amp; Egg
+              </span>
             </div>
-            <h3>Wood-Fired Copper Handi</h3>
-            <p>
-              Every biryani batch is dough-sealed in traditional hammered copper pots over slow
-              tamarind charcoal for deep smoky aroma.
-            </p>
-          </article>
-
-          <article className="pillar-card">
-            <div className="pillar-icon">
-              <Trees size={22} />
-            </div>
-            <h3>Marigold &amp; Neem Courtyard</h3>
-            <p>
-              Dine under swaying marigold garlands, brass oil lanterns, and woven courtyard
-              seating right off Palkunda Road.
-            </p>
-          </article>
-
-          <article className="pillar-card">
-            <div className="pillar-icon">
-              <Clock size={22} />
-            </div>
-            <h3>Hot Banana-Leaf Parcels</h3>
-            <p>
-              Takeaway and village doorstep delivery wrapped fresh to lock in heat, spice, and
-              farm-fresh chutney flavour.
-            </p>
-          </article>
+            <button type="button" className="btn-primary-earth" onClick={handleQuickAdd}>
+              {addedFeedback ? 'Added!' : '+ Add ₹149'}
+            </button>
+          </div>
         </div>
       </div>
     </section>

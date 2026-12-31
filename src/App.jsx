@@ -1,36 +1,69 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
+import StorySection from './components/StorySection';
+import SignatureSection from './components/SignatureSection';
 import MenuSection from './components/MenuSection';
+import GallerySection from './components/GallerySection';
 import DeliverySection from './components/DeliverySection';
-import LocationSection from './components/LocationSection';
 import ReviewSection from './components/ReviewSection';
+import ContactSection from './components/ContactSection';
 import { RESTAURANT_INFO } from './data/restaurantData';
+import { startVillageSong, stopVillageSong } from './utils/villageAudio';
+
+const TRACKED_SECTIONS = ['home', 'story', 'menu', 'gallery', 'delivery', 'reviews', 'contact'];
 
 export default function App() {
   const [cart, setCart] = useState({});
   const [activeSection, setActiveSection] = useState('home');
+  const [isPlayingSong, setIsPlayingSong] = useState(false);
+  const manualNavLockRef = useRef(0);
 
   useEffect(() => {
-    const sectionIds = ['home', 'menu', 'delivery', 'location', 'review'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
-    );
+    const handleScroll = () => {
+      if (Date.now() < manualNavLockRef.current) return;
+      const scrollMarker = window.scrollY + 140;
+      let current = 'home';
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      for (const id of TRACKED_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollMarker) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
 
-    return () => observer.disconnect();
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    return () => stopVillageSong();
+  }, []);
+
+  const handleNavigate = useCallback((id) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    // Immediate active highlight + lock scroll spy briefly so click feels instant
+    setActiveSection(id);
+    manualNavLockRef.current = Date.now() + 650;
+
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
+    window.scrollTo({ top, behavior: 'smooth' });
+  }, []);
+
+  const handleToggleSong = () => {
+    if (isPlayingSong) {
+      stopVillageSong();
+      setIsPlayingSong(false);
+    } else {
+      const started = startVillageSong();
+      if (started) setIsPlayingSong(true);
+    }
+  };
 
   const handleAdd = (id) => {
     setCart((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
@@ -57,25 +90,27 @@ export default function App() {
   };
 
   const handleClearCart = () => setCart({});
-
   const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
-
-  const jumpToDelivery = () => {
-    const el = document.getElementById('delivery');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <div className="app-shell">
       <Navbar
         activeSection={activeSection}
+        onNavigate={handleNavigate}
         totalItems={totalItems}
-        onJumpToDelivery={jumpToDelivery}
+        isPlayingSong={isPlayingSong}
+        onToggleSong={handleToggleSong}
       />
 
       <main>
-        <HomeSection onQuickAddBiryani={() => handleAdd('dum-biryani')} />
+        <HomeSection
+          onNavigate={handleNavigate}
+          onQuickAddBiryani={() => handleAdd('dum-biryani')}
+        />
+        <StorySection />
+        <SignatureSection onAdd={handleAdd} />
         <MenuSection cart={cart} onAdd={handleAdd} onDecrement={handleDecrement} />
+        <GallerySection />
         <DeliverySection
           cart={cart}
           onAdd={handleAdd}
@@ -83,21 +118,57 @@ export default function App() {
           onRemove={handleRemove}
           onClearCart={handleClearCart}
         />
-        <LocationSection />
         <ReviewSection />
+        <ContactSection />
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
-          <div>
-            <strong style={{ color: 'var(--home-gold)', fontFamily: 'var(--font-display)' }}>
-              {RESTAURANT_INFO.name} RESTAURANT
-            </strong>
-            <div>{RESTAURANT_INFO.address} • Tel: {RESTAURANT_INFO.phone}</div>
+        <div className="container">
+          <div className="footer-grid">
+            <div>
+              <strong
+                style={{
+                  color: 'var(--gold)',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.15rem',
+                  display: 'block',
+                  marginBottom: '8px',
+                }}
+              >
+                {RESTAURANT_INFO.name}
+              </strong>
+              <p style={{ margin: 0, maxWidth: '38ch' }}>
+                {RESTAURANT_INFO.subtitle}. Slow-cooked copper-handi Dum Biryani, wood-fired
+                tandoor, and warm village courtyard dining.
+              </p>
+            </div>
+
+            <div>
+              <strong style={{ color: 'var(--ivory)', display: 'block', marginBottom: '10px' }}>
+                Explore
+              </strong>
+              <div className="footer-links">
+                <button type="button" onClick={() => handleNavigate('home')}>Home</button>
+                <button type="button" onClick={() => handleNavigate('story')}>Our Story</button>
+                <button type="button" onClick={() => handleNavigate('menu')}>Menu</button>
+                <button type="button" onClick={() => handleNavigate('gallery')}>Gallery</button>
+                <button type="button" onClick={() => handleNavigate('contact')}>Contact</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style={{ color: 'var(--ivory)', display: 'block', marginBottom: '10px' }}>
+                Visit &amp; Hours
+              </strong>
+              <div>{RESTAURANT_INFO.address}</div>
+              <div>Phone: {RESTAURANT_INFO.phone}</div>
+              <div>{RESTAURANT_INFO.hours}</div>
+            </div>
           </div>
-          <div>
-            <span style={{ color: '#e6a93c' }}>Special Menu, Special Taste</span> • Open Daily{' '}
-            {RESTAURANT_INFO.hours}
+
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} Hotel Food Lover Restaurant. All rights reserved.</span>
+            <span>{RESTAURANT_INFO.celebrationTag}</span>
           </div>
         </div>
       </footer>

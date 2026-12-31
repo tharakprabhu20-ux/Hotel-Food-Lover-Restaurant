@@ -132,13 +132,13 @@ export default function DeliverySection({
                         <div
                           className="qty-stepper"
                           style={{
-                            background: 'rgba(12, 22, 15, 0.8)',
+                            background: 'var(--bg-obsidian)',
                             borderColor: 'var(--delivery-border)',
                           }}
                         >
                           <button
                             type="button"
-                            style={{ background: 'var(--delivery-accent)' }}
+                            style={{ background: 'var(--terracotta)' }}
                             onClick={() => onDecrement(item.id)}
                           >
                             -
@@ -146,7 +146,7 @@ export default function DeliverySection({
                           <span>{item.qty}</span>
                           <button
                             type="button"
-                            style={{ background: 'var(--delivery-accent)' }}
+                            style={{ background: 'var(--terracotta)' }}
                             onClick={() => onAdd(item.id)}
                           >
                             +
@@ -301,7 +301,7 @@ export default function DeliverySection({
 
                 <div className="form-grid-2">
                   <input
-                    className="delivery-input"
+                    className="dark-input"
                     type="text"
                     required
                     placeholder="Your Full Name"
@@ -309,7 +309,7 @@ export default function DeliverySection({
                     onChange={(e) => setCustomerName(e.target.value)}
                   />
                   <input
-                    className="delivery-input"
+                    className="dark-input"
                     type="tel"
                     required
                     placeholder="Mobile Number (e.g. 97045...)"
@@ -320,7 +320,7 @@ export default function DeliverySection({
 
                 <div className="form-grid-2">
                   <input
-                    className="delivery-input"
+                    className="dark-input"
                     type="text"
                     required={selectedZoneId !== 'pickup'}
                     placeholder="House / Street / Village Landmark"
@@ -328,7 +328,7 @@ export default function DeliverySection({
                     onChange={(e) => setLandmark(e.target.value)}
                   />
                   <select
-                    className="delivery-select"
+                    className="dark-select"
                     value={paymentMode}
                     onChange={(e) => setPaymentMode(e.target.value)}
                   >

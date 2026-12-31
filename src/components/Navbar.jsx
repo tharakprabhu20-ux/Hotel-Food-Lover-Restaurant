@@ -1,54 +1,87 @@
-import React, { useState } from 'react';
-import { Menu, Phone, ShoppingBag, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, Music, ShoppingBag, VolumeX, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
+  { id: 'story', label: 'Our Story' },
   { id: 'menu', label: 'Menu' },
+  { id: 'gallery', label: 'Gallery' },
   { id: 'delivery', label: 'Delivery' },
-  { id: 'location', label: 'Location' },
-  { id: 'review', label: 'Review' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, totalItems, onJumpToDelivery }) {
+export default function Navbar({
+  activeSection,
+  onNavigate,
+  totalItems,
+  isPlayingSong,
+  onToggleSong,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleNavClick = (id) => {
+    setMobileOpen(false);
+    onNavigate(id);
+  };
 
   return (
-    <header className="navbar">
-      <div className="toran-strip" aria-hidden="true" />
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
-        <a href="#home" className="brand" onClick={() => setMobileOpen(false)}>
+        <button type="button" className="brand" onClick={() => handleNavClick('home')}>
           <div className="brand-emblem">FL</div>
           <div className="brand-text">
             <strong>{RESTAURANT_INFO.name}</strong>
-            <span>Palkunda Rd • Village Kitchen</span>
+            <span>Village Dum &amp; Courtyard</span>
           </div>
-        </a>
+        </button>
 
         <nav className={`nav-links ${mobileOpen ? 'open' : ''}`} aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
-            <a
+            <button
               key={item.id}
-              href={`#${item.id}`}
-              data-section={item.id}
+              type="button"
               className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleNavClick(item.id)}
             >
               {item.label}
-            </a>
+            </button>
           ))}
         </nav>
 
         <div className="nav-actions">
-          <a href={`tel:${RESTAURANT_INFO.phone}`} className="phone-pill">
-            <Phone size={15} />
-            <span>{RESTAURANT_INFO.phone}</span>
-          </a>
+          <button
+            type="button"
+            className={`audio-btn ${isPlayingSong ? 'playing' : ''}`}
+            onClick={onToggleSong}
+            aria-label={isPlayingSong ? 'Pause village ambient song' : 'Play village ambient song'}
+            title={isPlayingSong ? 'Pause ambient village melody' : 'Play ambient village melody'}
+          >
+            {isPlayingSong ? <Music size={15} /> : <VolumeX size={15} />}
+            <span>{isPlayingSong ? 'Song On' : 'Song'}</span>
+          </button>
 
-          <button type="button" className="cart-pill" onClick={onJumpToDelivery}>
-            <ShoppingBag size={16} />
+          <button type="button" className="cart-pill" onClick={() => handleNavClick('delivery')}>
+            <ShoppingBag size={15} />
             <span>Plate</span>
             <span className="cart-count">{totalItems}</span>
+          </button>
+
+          <button
+            type="button"
+            className="visit-nav-btn"
+            onClick={() => handleNavClick('contact')}
+          >
+            Visit Us
           </button>
 
           <button

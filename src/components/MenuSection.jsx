@@ -58,7 +58,7 @@ export default function MenuSection({ cart, onAdd, onDecrement }) {
 
           <div className="menu-filters-right">
             <div className="menu-search">
-              <Search size={16} color="var(--menu-muted)" />
+              <Search size={16} color="var(--muted)" />
               <input
                 type="text"
                 placeholder="Search biryani, chilli..."
@@ -123,7 +123,7 @@ export default function MenuSection({ cart, onAdd, onDecrement }) {
                     <div className="dish-meta">
                       <span>{dish.category}</span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Flame size={13} color="var(--menu-accent)" />
+                        <Flame size={13} color="var(--gold)" />
                         {dish.spice}
                       </span>
                     </div>
@@ -140,9 +140,9 @@ export default function MenuSection({ cart, onAdd, onDecrement }) {
                           onClick={() => setSelectedDish(dish)}
                           aria-label={`Details for ${dish.name}`}
                           style={{
-                            border: '1px solid var(--menu-border)',
+                            border: '1px solid var(--border)',
                             background: 'transparent',
-                            color: 'var(--menu-ink)',
+                            color: 'var(--ivory)',
                             borderRadius: '10px',
                             padding: '8px',
                             cursor: 'pointer',
@@ -233,17 +233,17 @@ export default function MenuSection({ cart, onAdd, onDecrement }) {
                   marginBottom: '8px',
                 }}
               >
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--menu-accent)' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--gold)' }}>
                   {selectedDish.category} • {selectedDish.spice}
                 </span>
-                <span style={{ fontSize: '0.82rem', color: 'var(--menu-muted)' }}>
+                <span style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>
                   Prep: {selectedDish.prepTime} • Serves {selectedDish.serves}
                 </span>
               </div>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', margin: '0 0 10px' }}>
                 {selectedDish.name}
               </h3>
-              <p style={{ margin: '0 0 18px', color: 'var(--menu-muted)' }}>
+              <p style={{ margin: '0 0 18px', color: 'var(--muted)' }}>
                 {selectedDish.description}
               </p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

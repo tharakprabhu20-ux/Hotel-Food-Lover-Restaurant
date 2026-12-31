@@ -75,7 +75,7 @@ export default function ReviewSection() {
   };
 
   return (
-    <section id="review" className="section-block review-section">
+    <section id="reviews" className="section-block review-section">
       <div className="container">
         <div className="section-header">
           <div className="section-eyebrow review-eyebrow">
@@ -144,7 +144,7 @@ export default function ReviewSection() {
 
             <div className="form-grid-2">
               <input
-                className="review-input"
+                className="dark-input"
                 type="text"
                 required
                 placeholder="Your Name"
@@ -152,7 +152,7 @@ export default function ReviewSection() {
                 onChange={(e) => setReviewerName(e.target.value)}
               />
               <select
-                className="review-input"
+                className="dark-input"
                 value={dishOrdered}
                 onChange={(e) => setDishOrdered(e.target.value)}
               >
@@ -166,7 +166,7 @@ export default function ReviewSection() {
 
             <div style={{ marginBottom: '12px' }}>
               <select
-                className="review-input"
+                className="dark-input"
                 value={tag}
                 onChange={(e) => setTag(e.target.value)}
               >
@@ -179,7 +179,7 @@ export default function ReviewSection() {
             </div>
 
             <textarea
-              className="review-textarea"
+              className="dark-textarea"
               rows={3}
               required
               placeholder="Tell us about the taste, spice, or courtyard atmosphere..."
@@ -189,7 +189,7 @@ export default function ReviewSection() {
 
             <button
               type="submit"
-              className="btn-primary-gold"
+              className="btn-primary-earth"
               style={{ marginTop: '12px', width: '100%', justifyContent: 'center' }}
             >
               <Send size={16} />
